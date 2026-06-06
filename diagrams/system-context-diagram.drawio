@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram id="sys-ctx" name="System Context Diagram">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="ADS Dental Surgery Management System — System Context Diagram"
+                style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;"
+                vertex="1" parent="1">
+          <mxGeometry x="150" y="10" width="760" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== CENTRAL SYSTEM ===== -->
+        <mxCell id="sys" value="&lt;b&gt;ADS Dental Surgery&lt;br&gt;Management System&lt;/b&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;arcSize=10;"
+                vertex="1" parent="1">
+          <mxGeometry x="390" y="250" width="280" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== EXTERNAL ACTORS (people) ===== -->
+
+        <!-- Office Clerk — left -->
+        <mxCell id="clerk" value="Office Clerk"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="50" y="290" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Patient — top -->
+        <mxCell id="patient" value="Patient"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="455" y="80" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Dentist — right top -->
+        <mxCell id="dentist" value="Dentist"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="880" y="210" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Director — right bottom -->
+        <mxCell id="director" value="Director"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="880" y="370" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== EXTERNAL SYSTEM ===== -->
+
+        <!-- Email Notification Service — bottom -->
+        <mxCell id="email" value="Email Notification Service"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="445" y="520" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== DATA FLOWS ===== -->
+
+        <!-- Office Clerk → System: Books/Manages Appointments -->
+        <mxCell id="e1" value="Books / Manages Appointments"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" source="clerk" target="sys" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Patient → System: Requests/Manages Appointments -->
+        <mxCell id="e2" value="Requests / Manages Appointments"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;"
+                edge="1" source="patient" target="sys" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- System → Patient: Sends Confirmation Emails -->
+        <mxCell id="e3" value="Sends Confirmation Emails"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=1;entryDx=0;entryDy=0;endArrow=open;endFill=0;"
+                edge="1" source="sys" target="patient" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dentist → System: Views Schedule & Patient Details -->
+        <mxCell id="e4" value="Views Schedule &amp; Patient Details"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;"
+                edge="1" source="dentist" target="sys" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Director → System: Views Quarterly Reports -->
+        <mxCell id="e5" value="Views Quarterly Reports"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;"
+                edge="1" source="director" target="sys" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- System → Email Service: Triggers Notifications -->
+        <mxCell id="e6" value="Triggers Email Notifications"
+                style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+                edge="1" source="sys" target="email" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

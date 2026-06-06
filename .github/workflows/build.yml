@@ -1,0 +1,70 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compute version
+        id: version
+        run: echo "tag=v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run tests
+        run: mvn --batch-mode verify
+
+      - name: Stage versioned JAR
+        run: cp target/ads-cli-app-1.0.0.jar target/ads-cli-app-${{ steps.version.outputs.tag }}.jar
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ads-cli-app-${{ steps.version.outputs.tag }}
+          path: target/ads-cli-app-${{ steps.version.outputs.tag }}.jar
+          if-no-files-found: error
+
+  release:
+    name: GitHub Release
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute version
+        id: version
+        run: echo "tag=v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Download built JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: ads-cli-app-${{ steps.version.outputs.tag }}
+          path: target/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Release ${{ steps.version.outputs.tag }}
+          files: target/ads-cli-app-${{ steps.version.outputs.tag }}.jar
+          generate_release_notes: true
